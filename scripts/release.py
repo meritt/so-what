@@ -10,9 +10,9 @@ Subcommands:
                         archive root, as claude.ai expects) and DIR/SHA256SUMS;
                         default DIR is dist
 
-Reads skills/, plugin.json, .claude-plugin/*.json and
-.agents/plugins/marketplace.json relative to the repository root, wherever it
-is run from.
+Reads skills/, plugin.json, .claude-plugin/*.json,
+.antigravity-plugin/plugin.json and .agents/plugins/marketplace.json relative
+to the repository root, wherever it is run from.
 
 Exit codes: 0 success, 1 runtime failure, 2 usage error, 3 check found
 violations (each printed as one line).
@@ -37,7 +37,13 @@ PROG = "release.py"
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
-MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json")
+MANIFESTS = (
+    "plugin.json",
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
+    ".antigravity-plugin/plugin.json",
+    ".agents/plugins/marketplace.json",
+)
 EPOCH = (2026, 1, 1, 0, 0, 0)
 
 

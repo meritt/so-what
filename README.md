@@ -12,7 +12,7 @@
 
 «Чтобы что» — скилл `so-what` для ИИ-агента, который помогает довести смутный замысел до идеи, видения, цели или задачи, которую человек узнаёт как свою.
 
-Работает в Claude (Claude Desktop, Claude Code), в Codex и в любом агенте с поддержкой формата [Agent Skills](https://agentskills.io).
+Работает в Claude (Claude Desktop, Claude Code), в Codex, в Antigravity и в любом агенте с поддержкой формата [Agent Skills](https://agentskills.io).
 
 ## Замысел
 
@@ -100,6 +100,15 @@ codex plugin add so-what@so-what
 $skill-installer install https://github.com/meritt/so-what/tree/main/skills/so-what
 ```
 
+### Antigravity
+
+Из клона репозитория:
+
+```bash
+git clone https://github.com/meritt/so-what
+agy plugin install ./so-what
+```
+
 ### npx skills: любой поддерживаемый агент
 
 ```bash
@@ -117,6 +126,7 @@ npx skills add meritt/so-what
 | Claude Code | `/plugin marketplace add meritt/so-what#v0.1.0` | `claude plugin update so-what@so-what`. Автообновление сторонних маркетплейсов включается в `/plugin` → Marketplaces |
 | Claude Desktop, Cowork | — | Check for updates или Sync automatically у маркетплейса. Архив: удалить скилл и загрузить новый |
 | Codex | `codex plugin marketplace add meritt/so-what --ref v0.1.0` | `codex plugin marketplace upgrade so-what` |
+| Antigravity | `git clone --branch v0.1.0 https://github.com/meritt/so-what` | `git pull` в клоне, затем снова `agy plugin install ./so-what` |
 | npx skills | `npx skills add meritt/so-what#v0.1.0` | `npx skills check`, затем `npx skills update` |
 
 ## Как работать
@@ -175,6 +185,7 @@ npx skills add meritt/so-what
 skills/so-what/          скилл: SKILL.md и справочники references/
 assets/                  иконка плагина и её версия для README
 .claude-plugin/          манифест плагина и маркетплейса для Claude
+.antigravity-plugin/     манифест плагина для Antigravity
 .agents/plugins/         маркетплейс для Codex
 plugin.json              переносимый манифест Agent Plugins с карточкой Codex
 scripts/release.py       проверка скиллов и манифестов, сборка архивов

@@ -1,6 +1,6 @@
 # The map
 
-The map is a plain Markdown file that lets the work continue after a pause: what the person said, what was proposed, what was accepted, rejected or decided, and why. It is written for the person as much as for you, so keep it readable and short. Write its content in the person's language and keep their quotes verbatim; the examples below give the content in English only for reference.
+The map is a plain Markdown file that lets the work continue after a pause: what the person said, what was proposed, what was accepted, rejected or decided, and why. It is written for the person as much as for you, so keep it readable and short. Write it in the person's language, field labels and status values included, and keep their quotes verbatim; only the ids such as `E7`, `D2` and `s1` stay as they are. The examples below are in English only for reference.
 
 ## Contents
 
@@ -35,7 +35,7 @@ Revision 4 · last session 2 · status: exploring · wanted now: vision
 ## Replaced
 ```
 
-`status` is one of: exploring, paused, enough for now, waiting for evidence from outside, done. `wanted now` is the result the person asked for: idea, vision, goal, task, check plan, or not yet clear. Increase the revision on every write. `last session` is the number of the current conversation: it goes up by one when a new conversation resumes the map, and sources cite it as `s1`, `s2` and so on.
+`status` is one of: exploring, paused, enough for now, waiting for evidence from outside, done. `wanted now` is the result the person asked for: idea, vision, goal, task, check plan, named contradiction, or not yet clear. Increase the revision on every write. `last session` is the number of the current conversation: it goes up by one when a new conversation resumes the map, and sources cite it as `s1`, `s2` and so on.
 
 ## Entries
 
@@ -89,10 +89,10 @@ A correction that changes meaning creates a new version: the old one moves to "R
 ```markdown
 - **D2** · Should there be a fixed three-month program? · open
   options: E11 program with shared results · E12 topics and help only
-  rests on: E3, E7 · my proposal: E12 · reopen if: they want a certificate at the end
+  rests on: E3, E7 · my proposal: E12
 ```
 
-A decision is chosen only by the person, with their quote. Your recommendation is recorded as your proposal. `rests on` names the entries that make the decision hold; when one of them changes, mark the decision for review; do not cancel it silently.
+A decision is chosen only by the person, with their quote. Your recommendation is recorded as your proposal. Once they choose, `reopen if` records the condition under which the decision should be looked at again: their words, or your proposal marked as yours. `rests on` names the entries that make the decision hold; when one of them changes, mark the decision for review; do not cancel it silently.
 
 Under "Rejected and why", tell apart rejecting the wording, rejecting one feature, and rejecting the whole direction. Record the reason as their quote or paraphrase, or as your guess labelled as a guess, or as unknown. Keep the parts they did accept.
 
@@ -142,7 +142,7 @@ Working picture: a regular workshop where people come back to their own unfinish
 
 ## Decisions
 - **D2** · Should the three-month program set shared results? · open
-  rests on: E3, E7 · reopen if: they want a certificate at the end
+  rests on: E3, E7
 
 ## Rejected and why
 - Wording "school that teaches drawing": rejected as a frame, s1, reason (paraphrase): one shared program for all. Teacher and learning kept (E8).

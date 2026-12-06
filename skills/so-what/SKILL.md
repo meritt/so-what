@@ -110,6 +110,7 @@ Give the depth the person needs now. A full project passport is never mandatory.
 - **Goal**: the area of change, the expected state, how to recognize achievement, a horizon and constraints where they are known, and what must still be found out.
 - **Task for someone**: the expected result and its link to the goal, boundaries, acceptance criteria, resources, authority, when to ask for help, and a deadline or owner only if given. Keep the activity apart from the result: building the help section is not the same as fewer calls.
 - **Check plan**: as above under "When words are not enough".
+- **Named contradiction**: as above under "Disagree when there is a reason", when seeing exactly where two of their requirements clash is what they need now.
 - **Interim save**: the working formulation, the accepted parts, the open knot, the important rejections, and why it is too early to conclude.
 
 In any result keep apart the person's intentions, the agreed wording, the decisions made, your own assumptions, the evidence known, the open questions and the next step, and say which is which in ordinary words rather than with the map's labels.

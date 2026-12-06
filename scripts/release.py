@@ -4,8 +4,10 @@
 Subcommands:
   check [--tag TAG]     validate every skills/<name>/SKILL.md against the Agent
                         Skills format, every relative link inside a skill, the
-                        JSON manifests and one shared version across them; with
-                        --tag also require TAG == v<version>
+                        JSON manifests and one shared plugin version across
+                        them; with --tag also require TAG == v<the marketplace
+                        version in .claude-plugin/marketplace.json>, which the
+                        repository numbers apart from the plugin
   package [--out DIR]   write DIR/<skill>.zip per skill (the skill folder at the
                         archive root, as claude.ai expects) and DIR/SHA256SUMS;
                         default DIR is dist
@@ -37,10 +39,11 @@ PROG = "release.py"
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
+CATALOG = ".claude-plugin/marketplace.json"
 MANIFESTS = (
     "plugin.json",
     ".claude-plugin/plugin.json",
-    ".claude-plugin/marketplace.json",
+    CATALOG,
     ".antigravity-plugin/plugin.json",
     ".agents/plugins/marketplace.json",
 )
@@ -90,8 +93,8 @@ def check_skill(skill: Path) -> list[str]:
     return problems
 
 
-def versions() -> tuple[dict[str, str], list[str]]:
-    found, problems = {}, []
+def versions() -> tuple[dict[str, str], str | None, list[str]]:
+    found, catalog, problems = {}, None, []
     for manifest in MANIFESTS:
         path = ROOT / manifest
         if not path.is_file():
@@ -101,12 +104,14 @@ def versions() -> tuple[dict[str, str], list[str]]:
         except ValueError as exc:
             problems.append(f"{manifest}: invalid JSON ({exc})")
             continue
-        if "version" in data and manifest != ".claude-plugin/marketplace.json":
+        if manifest == CATALOG:
+            catalog = data.get("version")
+        elif "version" in data:
             found[manifest] = data["version"]
         for entry in data.get("plugins", []):
             if "version" in entry:
                 found[f"{manifest} plugins[{entry.get('name')}]"] = entry["version"]
-    return found, problems
+    return found, catalog, problems
 
 
 def cmd_check(tag: str | None) -> int:
@@ -114,20 +119,22 @@ def cmd_check(tag: str | None) -> int:
     problems = [] if found else ["skills/: no skills/<name>/SKILL.md found"]
     for skill in found:
         problems += check_skill(skill)
-    seen, manifest_problems = versions()
+    seen, catalog, manifest_problems = versions()
     problems += manifest_problems
     distinct = sorted(set(seen.values()))
     if len(distinct) != 1:
         problems += [f"{where}: version {value}" for where, value in sorted(seen.items())]
         problems.append("manifests: expected one shared version")
-    elif tag is not None and tag != f"v{distinct[0]}":
-        problems.append(f"tag {tag} does not match manifest version v{distinct[0]}")
+    if tag is not None and catalog is None:
+        problems.append(f"{CATALOG}: no version for the release tag to match")
+    elif tag is not None and tag != f"v{catalog}":
+        problems.append(f"tag {tag} does not match marketplace version v{catalog} in {CATALOG}")
     for problem in problems:
         print(problem)
     if problems:
         print(f"{PROG}: {len(problems)} violation(s)", file=sys.stderr)
         return 3
-    print(f"ok: {len(found)} skill(s), version {distinct[0]}")
+    print(f"ok: {len(found)} skill(s), plugin {distinct[0]}, marketplace {catalog}")
     return 0
 
 
